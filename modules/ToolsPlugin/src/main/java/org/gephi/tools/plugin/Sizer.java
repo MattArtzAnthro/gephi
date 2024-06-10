@@ -43,7 +43,6 @@
 package org.gephi.tools.plugin;
 
 import javax.swing.Icon;
-import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 import org.gephi.graph.api.Node;
 import org.gephi.tools.spi.NodePressAndDraggingEventListener;
@@ -63,7 +62,7 @@ import org.openide.util.lookup.ServiceProvider;
 public class Sizer implements Tool {
 
     private final float INTENSITY = 0.4f;
-    private final float LIMIT = 0.1f;
+    private final float LOWER_LIMIT = 0.3f;
     private SizerPanel sizerPanel;
     private ToolEventListener[] listeners;
     //Vars
@@ -105,15 +104,16 @@ public class Sizer implements Tool {
             }
 
             @Override
-            public boolean drag(float displacementX, float displacementY) {
+            public boolean drag(float displacementXScreen, float displacementYScreen,
+                                float displacementXWorld, float displacementYWorld) {
                 if (nodes != null) {
                     float averageSize = 0f;
                     for (int i = 0; i < nodes.length; i++) {
                         Node n = nodes[i];
                         float size = sizes[i];
-                        size += displacementY * INTENSITY;
-                        if (size < LIMIT) {
-                            size = LIMIT;
+                        size += displacementYWorld * INTENSITY;
+                        if (size < LOWER_LIMIT) {
+                            size = LOWER_LIMIT;
                         }
                         averageSize += size;
                         n.setSize(size);
