@@ -68,16 +68,11 @@ import org.openide.util.lookup.Lookups;
  */
 public class PropertiesBar extends JPanel {
 
-    private final SelectionBar selectionBar;
+//    private final SelectionBar selectionBar;
     private JPanel propertiesBar;
 
     public PropertiesBar() {
         super(new BorderLayout());
-        JPanel leftPanel = new JPanel(new BorderLayout());
-        leftPanel.setOpaque(true);
-        leftPanel.add(getFullScreenIcon(), BorderLayout.WEST);
-        leftPanel.add(selectionBar = new SelectionBar(), BorderLayout.CENTER);
-        add(leftPanel, BorderLayout.WEST);
         setOpaque(true);
     }
 
@@ -105,45 +100,6 @@ public class PropertiesBar extends JPanel {
         }
     }
 
-    private JComponent getFullScreenIcon() {
-        int logoWidth = 27;
-        int logoHeight = 28;
-        //fullscreen icon size
-        if (UIUtils.isAquaLookAndFeel()) {
-            logoWidth = 34;
-        }
-        JPanel c = new JPanel(new BorderLayout());
-        c.setBackground(Color.WHITE);
-        if (!UIUtils.isAquaLookAndFeel()) {
-            JButton fullScreenButton = new JButton();
-            fullScreenButton
-                .setIcon(ImageUtilities.loadImageIcon("DesktopTools/gephilogo_std.png", false));
-            fullScreenButton.setRolloverEnabled(true);
-            fullScreenButton
-                .setRolloverIcon(ImageUtilities.loadImageIcon("DesktopTools/gephilogo_glow.png", false));
-            fullScreenButton
-                .setToolTipText(NbBundle.getMessage(PropertiesBar.class, "PropertiesBar.fullScreenButton.tooltip"));
-            fullScreenButton.addActionListener(new ActionListener() {
-
-                @Override
-                public void actionPerformed(ActionEvent e) {
-                    Lookup lookup = Lookups.forPath("org-gephi-desktop-tools/Actions/ToggleFullScreenAction");
-                    for (Action a : lookup.lookupAll(Action.class)) {
-                        a.actionPerformed(null);
-                    }
-                }
-            });
-            fullScreenButton.setBorderPainted(false);
-            fullScreenButton.setContentAreaFilled(false);
-            fullScreenButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-            fullScreenButton.setBorder(BorderFactory.createEmptyBorder());
-            fullScreenButton.setPreferredSize(new Dimension(logoWidth, logoHeight));
-            c.add(fullScreenButton, BorderLayout.CENTER);
-        }
-
-        return c;
-    }
-
     @Override
     public void setEnabled(final boolean enabled) {
         SwingUtilities.invokeLater(new Runnable() {
@@ -153,7 +109,6 @@ public class PropertiesBar extends JPanel {
                 for (Component c : getComponents()) {
                     c.setEnabled(enabled);
                 }
-                selectionBar.setEnabled(enabled);
             }
         });
 
