@@ -39,16 +39,13 @@ public class EdgeLineUndirectedModelNoSelection {
         return VERTEX_COUNT;
     }
 
-    public void initGLPrograms(GL2ES2 gl) {
-        initProgram(gl);
-    }
 
     private static final String SHADERS_ROOT = Constants.SHADERS_ROOT + "edge";
 
     private static final String SHADERS_EDGE_LINE_SOURCE_VS = "edge-line-undirected";
     private static final String SHADERS_EDGE_LINE_SOURCE_FS = "edge-line-undirected";
 
-    private void initProgram(GL2ES2 gl) {
+    public void initProgram(GL2ES2 gl) {
         program = new GLShaderProgram(SHADERS_ROOT, SHADERS_EDGE_LINE_SOURCE_VS, SHADERS_EDGE_LINE_SOURCE_FS)
             .addUniformName(UNIFORM_NAME_MODEL_VIEW_PROJECTION)
             .addUniformName(UNIFORM_NAME_EDGE_SCALE_MIN)
