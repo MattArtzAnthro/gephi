@@ -53,7 +53,7 @@ import org.openide.util.Lookup;
     displayName = "#AdvancedOption_DisplayName_Layout",
     keywords = "#AdvancedOption_Keywords_Layout",
     keywordsCategory = "Gephi/Layout",
-    position = 500)
+    position = 600)
 public final class LayoutOptionsPanelController extends OptionsPanelController {
 
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
