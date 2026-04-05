@@ -45,7 +45,7 @@ package org.gephi.datalab.plugin.manipulators.edges;
 import javax.swing.Icon;
 import org.gephi.datalab.spi.ManipulatorUI;
 import org.gephi.graph.api.Edge;
-import org.gephi.desktop.selection.api.SelectionUIController;
+import org.gephi.desktop.attributes.api.AttributesUIController;
 import org.openide.util.ImageUtilities;
 import org.openide.util.Lookup;
 import org.openide.util.NbBundle;
@@ -65,7 +65,7 @@ public class OpenInEditEdgeWindow extends BasicEdgesManipulator {
 
     @Override
     public void execute() {
-        SelectionUIController edc = Lookup.getDefault().lookup(SelectionUIController.class);
+        AttributesUIController edc = Lookup.getDefault().lookup(AttributesUIController.class);
         edc.openWindowAndRequestActive();
         edc.editEdges(edges);
     }
